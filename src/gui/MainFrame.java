@@ -37,7 +37,7 @@ public class MainFrame extends JFrame {
         SwingUtilities.invokeLater(this::initApplication);
 
         setTitle("SR Schedule Tracker");
-        setSize(1200, 900);
+        setSize(900, 700);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
@@ -47,9 +47,17 @@ public class MainFrame extends JFrame {
         imagePanel = new ImagePanel();
 
         statusLabel = new JLabel("Select a channel to view information.");
+        channelPanel.setMinimumSize(new Dimension(450, 700));
+
         JSplitPane splitPaneEast = new JSplitPane(JSplitPane.VERTICAL_SPLIT, imagePanel, programPanel);
+        splitPaneEast.setResizeWeight(0.0);
+        splitPaneEast.setBorder(null);
+        splitPaneEast.setDividerLocation(250);
 
         JSplitPane splitPaneCenter = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, channelPanel, splitPaneEast);
+        splitPaneCenter.setResizeWeight(0.5);
+        splitPaneCenter.setDividerLocation(400);
+        splitPaneCenter.setBorder(null);
 
         add(splitPaneCenter, BorderLayout.CENTER);
         add(statusLabel, BorderLayout.SOUTH);
