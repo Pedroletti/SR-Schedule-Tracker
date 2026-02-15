@@ -7,6 +7,7 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Sax handler for parsing schedule object xml data.
@@ -23,7 +24,7 @@ public class ScheduleHandler extends DefaultHandler {
 
 
     public ScheduleHandler() {
-        dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        dateTimeFormatter = DateTimeFormatter.ofPattern("MMM d, yy. HH:mm", Locale.ENGLISH);
     }
 
     /**
