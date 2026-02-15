@@ -1,8 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" name="SR-Schedule-Tracker:jar">
-    <output-path>$PROJECT_DIR$/</output-path>
-    <root id="archive" name="SR-Schedule-Tracker.jar">
-      <element id="module-output" name="SR-Schedule-Tracker" />
-    </root>
-  </artifact>
-</component>

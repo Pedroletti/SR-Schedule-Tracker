@@ -30,7 +30,7 @@ public class ImagePanel extends JPanel {
         if (channel != null) {
             if (channel.getImageIcon() == null) {
                 imageLabel.setIcon(null);
-                imageLabel.setText("Ingen bild laddads");
+                imageLabel.setText("No image found");
             } else if(channel.getImageIcon() != null) {
                 Image scaledImage = channel.getImageIcon().getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH);
                 imageLabel.setIcon(new ImageIcon(scaledImage));

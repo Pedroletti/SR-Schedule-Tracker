@@ -46,9 +46,8 @@ public class MainFrame extends JFrame {
         programPanel = new ProgramPanel(infoSaver);
         imagePanel = new ImagePanel();
 
-        statusLabel = new JLabel("Välj en kanal för att visa information.");
+        statusLabel = new JLabel("Select a channel to view information.");
         JSplitPane splitPaneEast = new JSplitPane(JSplitPane.VERTICAL_SPLIT, imagePanel, programPanel);
-        splitPaneEast.setResizeWeight(0.5);
 
         JSplitPane splitPaneCenter = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, channelPanel, splitPaneEast);
 
@@ -74,11 +73,11 @@ public class MainFrame extends JFrame {
      */
     private void initMenuBar() {
         JMenuBar menuBar = new JMenuBar();
-        channelMenu = new JMenu("Kanal");
-        channelMenu.add(new JMenuItem("Laddar kanaler"));
+        channelMenu = new JMenu("Channels");
+        channelMenu.add(new JMenuItem("Loading channels"));
 
-        JMenu programMenu = new JMenu("Meny");
-        JMenuItem updateItem = new JMenuItem("Uppdatera");
+        JMenu programMenu = new JMenu("Menu");
+        JMenuItem updateItem = new JMenuItem("Update");
         updateItem.addActionListener(new UpdateAction());
         programMenu.add(updateItem);
 
@@ -96,7 +95,7 @@ public class MainFrame extends JFrame {
             channelItem.addActionListener(e -> {
                 setSelectedChannel(channel);
                 SwingUtilities.invokeLater(() -> channelPanel.loadScheduleForChannel(getSelectedChannel(), imagePanel));
-                statusLabel.setText("Visar tablå för kanal: " + channel.getName());
+                statusLabel.setText("Showing schedule for channel: " + channel.getName());
             });
             channelMenu.add(channelItem);
         }
@@ -111,7 +110,7 @@ public class MainFrame extends JFrame {
         if (getSelectedChannel() != null) {
             SwingUtilities.invokeLater(() -> {
                 channelPanel.loadScheduleForChannel(getSelectedChannel(), imagePanel);
-                statusLabel.setText("Uppdaterat");
+                statusLabel.setText("Updated");
             });
         }
     }
@@ -171,10 +170,10 @@ public class MainFrame extends JFrame {
                 try {
                     addToChannelMenu();
                     updateChannelPanel();
-                    statusLabel.setText("Kanaler laddade.");
+                    statusLabel.setText("Channels loaded.");
                 } catch (Exception e) {
-                    statusLabel.setText("Fel vid laddning av kanaler");
-                    JOptionPane.showMessageDialog(MainFrame.this, "Kunde inte ladda kanaler vid start: " + e.getMessage());
+                    statusLabel.setText("Failed to load channels.");
+                    JOptionPane.showMessageDialog(MainFrame.this, "Failed to load channels at startup: " + e.getMessage());
                 }
             }
         };

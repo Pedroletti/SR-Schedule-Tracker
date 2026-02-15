@@ -25,12 +25,12 @@ public class ChannelPanel extends JPanel {
         setLayout(new BorderLayout());
         JPanel infoPanel = new JPanel();
         infoPanel.setLayout (new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
-        channelNameLabel = new JLabel("Kanal: ");
+        channelNameLabel = new JLabel("Channel: ");
         channelSloganLabel = new JLabel("Slogan");
         infoPanel.add(channelNameLabel);
         infoPanel.add(channelSloganLabel);
 
-        String[] columns = {"Program", "Starttid", "Sluttid"};
+        String[] columns = {"Program", "Start Time", "End Time"};
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -50,7 +50,7 @@ public class ChannelPanel extends JPanel {
     public void showChannel(Channel channel) {
         if (channel != null) {
             currentChannel = channel;
-            channelNameLabel.setText("Kanal: " + channel.getName());
+            channelNameLabel.setText("Channel: " + channel.getName());
             channelSloganLabel.setText(channel.getSlogan());
 
             List<ChannelSchedule> schedules = channel.getSchedule();
@@ -107,13 +107,13 @@ public class ChannelPanel extends JPanel {
             @Override
             protected void done() {
                 if (error != null) {
-                    JOptionPane.showMessageDialog(null, "Kunde ej hitta tablå för vald kanal.");
+                    JOptionPane.showMessageDialog(null, "Could not find a schedule for the selected channel.");
                     return;
                 }
                 try {
                     Channel loadedChannel = get();
                     if(loadedChannel == null) {
-                        JOptionPane.showMessageDialog(null, "Kunde je hitta kanal.");
+                        JOptionPane.showMessageDialog(null, "Could not find channel.");
                     } else {
                         if (loadedChannel.getImageIcon() != null) {
                             imagePanel.showImage(loadedChannel);
@@ -121,7 +121,7 @@ public class ChannelPanel extends JPanel {
                         showChannel(loadedChannel);
                     }
                 } catch (Exception e) {
-                    JOptionPane.showMessageDialog(null, "Ett oväntat fel inträffade");
+                    JOptionPane.showMessageDialog(null, "An unexpected error occurred.");
                 }
             }
         };

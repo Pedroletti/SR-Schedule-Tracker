@@ -19,28 +19,27 @@ public class ProgramPanel extends JPanel{
 
     public ProgramPanel(InfoSaver infoSaver) {
         this.infoSaver = infoSaver;
-        setLayout(new BorderLayout());
+        setLayout(new BorderLayout(0, 15));
+        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
         programNameLabel = new JLabel();
-        programNameLabel.setPreferredSize(new Dimension(300, 30));
+        programNameLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
         programNameLabel.setHorizontalAlignment(SwingConstants.CENTER);
         add(programNameLabel, BorderLayout.NORTH);
-
-        JPanel contentPanel = new JPanel(new BorderLayout());
-
+        JPanel contentPanel = new JPanel(new BorderLayout(20, 0));
+        programImageLabel = new JLabel();
+        programImageLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        contentPanel.add(programImageLabel, BorderLayout.WEST);
         programDescription = new JTextArea();
         programDescription.setEditable(false);
         programDescription.setLineWrap(true);
         programDescription.setWrapStyleWord(true);
-        programDescription.setPreferredSize(new Dimension(300, 100));
-        contentPanel.add(programDescription, BorderLayout.SOUTH);
-
-        programImageLabel = new JLabel();
-        programImageLabel.setPreferredSize(new Dimension(300, 300));
-        programImageLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        contentPanel.add(programImageLabel, BorderLayout.CENTER);
-
+        programDescription.setOpaque(false);
+        programDescription.setFocusable(false);
+        programDescription.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        programDescription.setBorder(BorderFactory.createEmptyBorder(20, 0, 10, 5));
+        contentPanel.add(programDescription, BorderLayout.CENTER);
         add(contentPanel, BorderLayout.CENTER);
-
     }
 
     /**
@@ -51,8 +50,7 @@ public class ProgramPanel extends JPanel{
         if (program != null) {
             programNameLabel.setText(program.getName());
             programDescription.setText(
-                    "URL: " + program.getProgramUrl() + "\n" +
-                    "Beskrivning: " + program.getDescription());
+                    program.getDescription());
             if(program.getImageIcon() != null) {
                 Image scaledImage = program.getImageIcon().getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH);
                 programImageLabel.setIcon(new ImageIcon(scaledImage));
@@ -101,18 +99,18 @@ public class ProgramPanel extends JPanel{
             @Override
             protected void done() {
                 if (error != null) {
-                    JOptionPane.showMessageDialog(null, "Tekniskt problem uppståd: " + error.getMessage());
+                    JOptionPane.showMessageDialog(null, "A technical problem occurred: " + error.getMessage());
                     return;
                 }
                 try {
                     Program loadedProgram = get();
                     if(loadedProgram == null) {
-                        JOptionPane.showMessageDialog(null, "Kunde ej hitta valt program");
+                        JOptionPane.showMessageDialog(null, "Could not find the selected program.");
                     } else {
                         showProgram(loadedProgram);
                     }
                 } catch (Exception e) {
-                    JOptionPane.showMessageDialog(null, "Ett oväntat fel inträffade");
+                    JOptionPane.showMessageDialog(null, "An unexpected error occurred.");
                 }
             }
         };
