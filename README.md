@@ -3,21 +3,6 @@ SR Schedule Tracker is a Java-based desktop application designed to fetch, struc
 
 ![Image not found](/assets/preview.png)
 
-## Features
-* Real-Time Data: Fetches live channel and program information directly from the Sveriges Radio API.
-* Scheduling: Displays relevant programs from the past 12 hours and the upcoming 12 hours for any selected channel.
-* Automated Updates: Updates data every hour but also provides a manual update if needed.
-* Caching: A custom cache system (InfoSaver) to store previously loaded data.
-* Multithreaded performance: Uses SwingWorker for background tasks, ensuring the UI runs correctly during data fetching.
-
-## Architecture
-The project follows a modular architecture to ensure a clear seperation between data, logic and presentation:
-* API & Parsing: Handles network communication and utilizes SAX parsing to process XML data.
-* Model: Defines the core data structures for Channel, Programs and Schedule.
-* GUI: Built with Java Swing, featuring a panel system for channels, program details and imagery.
-* Concurrency & Thread Safety: Ensures data integrity across multiple threads using **ConcurrentHashMap**, **CopyOnWriteArrayList** and **ScheduledExecutorService**.
-
-
 ## Project Structure
 ```
 SR-Schedule-Tracker/
